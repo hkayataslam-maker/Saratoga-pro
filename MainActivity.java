@@ -84,14 +84,53 @@ public class MainActivity extends Activity {
 		});
 		
 		binding.calculateButton.setOnClickListener(new View.OnClickListener() {
-			@Override
-			public void onClick(View _view) {
-				
-			}
-		});
+    @Override
+    public void onClick(View _view) {
+
+        String code = binding.edittext1.getText().toString().trim();
+        String weightText = binding.edittext2.getText().toString().trim();
+
+        if (code.isEmpty()) {
+            Toast.makeText(MainActivity.this,
+            "اكتب كود اللون",
+            Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (weightText.isEmpty()) {
+            Toast.makeText(MainActivity.this,
+            "اكتب وزن الحوض",
+            Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        double weight;
+
+        try {
+            weight = Double.parseDouble(weightText);
+        } catch (Exception e) {
+            Toast.makeText(MainActivity.this,
+            "وزن الحوض غير صحيح",
+            Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (weight <= 0) {
+            Toast.makeText(MainActivity.this,
+            "وزن الحوض يجب أن يكون أكبر من صفر",
+            Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        Toast.makeText(MainActivity.this,
+        "تم إدخال البيانات بنجاح",
+        Toast.LENGTH_SHORT).show();
+
+    }
+});
 	}
 	
 	private void initializeLogic() {
 	}
 	
-}
+}
