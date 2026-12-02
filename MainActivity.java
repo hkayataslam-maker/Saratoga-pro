@@ -164,9 +164,33 @@ private void showAddRecipeDialog() {
             if (code.isEmpty() || dyeName.isEmpty() || dyeWeight.isEmpty()) {
                 Toast.makeText(this, "أكمل جميع البيانات", Toast.LENGTH_SHORT).show();
                 return;
-            }
+            try {
+    double amount = Double.parseDouble(dyeWeight);
 
-            Toast.makeText(this, "تم إدخال بيانات التركيبة", Toast.LENGTH_SHORT).show();
+    if (amount <= 0) {
+        Toast.makeText(this, "وزن الصبغة يجب أن يكون أكبر من صفر", Toast.LENGTH_SHORT).show();
+        return;
+    }
+
+    SharedPreferences prefs = getSharedPreferences("SaratogaRecipes", MODE_PRIVATE);
+
+    String oldData = prefs.getString("recipe_" + code, "[]");
+
+    JSONArray dyes = new JSONArray(oldData);
+
+    JSONObject dye = new JSONObject();
+    dye.put("name", dyeName);
+    dye.put("weight", amount);
+
+    dyes.put(dye);
+
+    prefs.edit().putString("recipe_" + code, dyes.toString()).apply();
+
+    Toast.makeText(this, "تم حفظ الصبغة بنجاح", Toast.LENGTH_SHORT).show();
+
+} catch (Exception e) {
+    Toast.makeText(this, "تأكد من كتابة وزن صحيح", Toast.LENGTH_SHORT).show();
+			}
         })
         .setNegativeButton("إلغاء", null)
         .show();
