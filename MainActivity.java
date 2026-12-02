@@ -131,6 +131,44 @@ public class MainActivity extends Activity {
 	}
 	
 	private void initializeLogic() {
-	}
-	
+}
+
+private void showAddRecipeDialog() {
+
+    LinearLayout layout = new LinearLayout(this);
+    layout.setOrientation(LinearLayout.VERTICAL);
+    layout.setPadding(30, 20, 30, 20);
+
+    EditText codeInput = new EditText(this);
+    codeInput.setHint("كود اللون");
+    layout.addView(codeInput);
+
+    EditText dyeNameInput = new EditText(this);
+    dyeNameInput.setHint("اسم الصبغة");
+    layout.addView(dyeNameInput);
+
+    EditText dyeWeightInput = new EditText(this);
+    dyeWeightInput.setHint("وزن الصبغة بالجرام لكل 100 كيلو");
+    dyeWeightInput.setInputType(8194);
+    layout.addView(dyeWeightInput);
+
+    new AlertDialog.Builder(this)
+        .setTitle("إضافة تركيبة جديدة")
+        .setView(layout)
+        .setPositiveButton("حفظ", (dialog, which) -> {
+
+            String code = codeInput.getText().toString().trim();
+            String dyeName = dyeNameInput.getText().toString().trim();
+            String dyeWeight = dyeWeightInput.getText().toString().trim();
+
+            if (code.isEmpty() || dyeName.isEmpty() || dyeWeight.isEmpty()) {
+                Toast.makeText(this, "أكمل جميع البيانات", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            Toast.makeText(this, "تم إدخال بيانات التركيبة", Toast.LENGTH_SHORT).show();
+        })
+        .setNegativeButton("إلغاء", null)
+        .show();
+}
 }
