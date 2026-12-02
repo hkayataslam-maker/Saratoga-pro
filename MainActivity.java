@@ -63,11 +63,11 @@ public class MainActivity extends Activity {
 		});
 		
 		binding.addRecipeButton.setOnClickListener(new View.OnClickListener() {
-			@Override
-			public void onClick(View _view) {
-				
-			}
-		});
+    @Override
+    public void onClick(View _view) {
+        showAddRecipeDialog();
+    }
+});
 		
 		binding.customersButton.setOnClickListener(new View.OnClickListener() {
 			@Override
